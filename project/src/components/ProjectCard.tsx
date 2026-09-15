@@ -10,10 +10,11 @@ interface ProjectCardProps {
   tags: string[];
   liveUrl?: string;
   githubUrl?: string;
+  onViewCaseStudy?: () => void;
   className?: string;
 }
 
-export const ProjectCard = ({ title, description, image, tags, liveUrl, githubUrl, className }: ProjectCardProps) => {
+export const ProjectCard = ({ title, description, image, tags, liveUrl, githubUrl, onViewCaseStudy, className }: ProjectCardProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -48,23 +49,32 @@ export const ProjectCard = ({ title, description, image, tags, liveUrl, githubUr
         </div>
         
         <div className="flex gap-3">
-          {liveUrl && (
-            <a
-              href={liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all duration-300"
+          {onViewCaseStudy ? (
+            <button
+              onClick={onViewCaseStudy}
+              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all duration-300 text-sm font-medium shadow-md"
             >
-              <ExternalLink size={16} />
-              Live Demo
-            </a>
+              View Case Study →
+            </button>
+          ) : (
+            liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all duration-300 text-sm font-medium"
+              >
+                <ExternalLink size={16} />
+                Live Demo
+              </a>
+            )
           )}
           {githubUrl && (
             <a
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 border border-gray-700 text-gray-300 rounded-lg hover:bg-gray-800 hover:border-gray-600 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 border border-gray-700 text-gray-300 rounded-lg hover:bg-gray-800 hover:border-gray-600 transition-colors text-sm font-medium"
             >
               <Github size={16} />
               Code

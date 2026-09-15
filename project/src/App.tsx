@@ -16,10 +16,12 @@ import { AuroraBackground } from './components/AuroraBackground';
 import { SparklesCore } from './components/SparklesCore';
 import { NavBar } from './components/NavBar';
 import { ProjectCard } from './components/ProjectCard';
+import { CaseStudyModal, CaseStudyData } from './components/CaseStudyModal';
 import { cn } from './lib/utils';
 
 function App() {
   const [currentProject, setCurrentProject] = useState(0);
+  const [activeCaseStudy, setActiveCaseStudy] = useState<CaseStudyData | null>(null);
   
   const navItems = [
     { name: 'Home', url: '#home', icon: User },
@@ -31,6 +33,149 @@ function App() {
   ];
 
   const projects = [
+    {
+      title: "Inventory Costing & Valuation",
+      description: "Investigated discrepancies between product costs and inventory valuation reports, tracing the issue to the configured costing method and proposing a controlled AVCO test in a staging environment.",
+      image: "/inventory_costing.png",
+      tags: ["Odoo", "Inventory", "Costing", "Troubleshooting"],
+      caseStudy: {
+        title: "Inventory Costing & Valuation",
+        subtitle: "Odoo Functional Consulting · Inventory · Cost Analysis",
+        problem: `The business was seeing different product prices across Odoo reports and documents. The product cost shown on the product record did not always match the cost reflected in delivery-related information and inventory valuation.
+
+This created uncertainty around which figure represented the actual inventory cost and why the values were changing.`,
+        investigation: {
+          intro: "I traced how the product cost moved through the purchasing and inventory process, comparing the behaviour of:",
+          items: [
+            "Purchase receipts",
+            "Product costs",
+            "Delivery transactions",
+            "Inventory valuation",
+            "Costing configuration on product categories"
+          ],
+          summary: `The investigation showed that the product categories were configured using FIFO, while the business was evaluating its inventory using an average-cost approach.
+
+This explained why costs could differ depending on which inventory quantities had been received and subsequently delivered.`
+        },
+        proposedApproach: `Rather than changing the live database immediately, I recommended creating a staging copy of the production environment and testing the Average Cost (AVCO) method there.
+
+The client could then process representative transactions and compare the resulting costs and reports before deciding whether the configuration should be applied to production.`,
+        outcome: `The investigation provided a clear explanation for the differences appearing across the reports and established a controlled way to test the proposed costing method before making changes to the live system.`,
+        role: "Odoo Functional Consultant",
+        areas: ["Inventory", "Purchase", "Costing", "Valuation", "Troubleshooting", "Testing"]
+      }
+    },
+    {
+      title: "Optical Retail POS Implementation",
+      description: "Implemented and supported an Odoo POS workflow for an optical business, including prescription-based sales through a customized module and branch-level financial tracking.",
+      image: "/optical_pos.png",
+      tags: ["Odoo POS", "Custom Module", "Analytic Accounting", "Multi-Branch"],
+      caseStudy: {
+        title: "Optical Retail POS Implementation",
+        subtitle: "Odoo Functional Consulting · POS · Custom Module · Analytic Accounting",
+        sections: [
+          {
+            heading: "The requirement",
+            body: `The client needed to move its sales operations into Odoo POS while supporting the specific workflow of an optical business.
+
+Standard POS functionality needed to work alongside a customized module for recording and processing eyeglass and medicine prescriptions, while the business also required financial tracking across its different branches.`
+          },
+          {
+            heading: "POS & Prescription Workflow",
+            body: `I supported the implementation of the POS workflow and worked through how prescription-related information would fit into the sales process.
+
+A customized module was used to support the recording and processing of eyeglass and medicine prescriptions, allowing prescription information to form part of the client's operational workflow rather than being handled separately from the sale.
+
+The implementation required testing the flow from the customer's requirements through to the completed POS transaction and ensuring that the different pieces of the workflow worked together.`
+          },
+          {
+            heading: "Branch & User Structure",
+            body: `The business operated across multiple branches and needed transactions to be associated with the appropriate branch while maintaining a centralized Odoo environment.
+
+I supported the configuration of the user and branch structure, including assigning users to their respective branches and establishing how branch activity would be represented within the system.`
+          },
+          {
+            heading: "Analytic Accounting",
+            body: `I also worked on the analytic accounting structure used to track financial activity by branch.
+
+The setup involved configuring the analytic plan and branch-specific analytic accounts and considering how transactions created through different Odoo processes would be associated with the correct branch for reporting.
+
+This provided a structure for management to analyse financial activity by branch without requiring each branch to operate as a separate company in Odoo.`
+          },
+          {
+            heading: "Implementation & Testing",
+            body: `I supported the configuration and testing of the different components of the solution, working through real business scenarios to identify gaps and confirm that the POS, prescription workflow, user access, branch structure and analytic tracking operated as intended.`
+          }
+        ],
+        role: "Odoo Functional Consultant",
+        areas: ["POS", "Custom Module", "Prescription Workflow", "User Access", "Branch Structure", "Analytic Accounting", "Testing"]
+      }
+    },
+    {
+      title: "Manufacturing & Production Workflows",
+      description: "Configured, tested, and supported Odoo manufacturing workflows across two client implementations, including multi-level BoMs, production orders, inventory consumption, and production planning.",
+      image: "/manufacturing.png",
+      tags: ["Odoo Manufacturing", "BoMs", "Inventory", "Production Planning"],
+      caseStudy: {
+        title: "Manufacturing & Production Workflows",
+        subtitle: "Odoo Functional Consulting · Manufacturing · Inventory · Customization Testing",
+        sections: [
+          {
+            heading: "The requirement",
+            body: `Across two manufacturing implementations, I worked with businesses that needed to move their production processes into Odoo while connecting manufacturing activities with inventory and production planning.
+
+The requirements included multi-level product structures, where some components of a finished product also required their own manufacturing process. The implementations also included custom functionality designed around specific production requirements.`
+          },
+          {
+            heading: "Structuring the production process",
+            body: `I configured product structures and Bills of Materials to reflect how materials and components were used in production.
+
+For multi-level products, I worked with nested BoMs, where a component of a finished product could have its own manufacturing process. This allowed the production structure to be represented through linked manufacturing orders rather than treating every component as a manually assembled item.`
+          },
+          {
+            heading: "Manufacturing & Inventory",
+            intro: "I configured and tested Manufacturing Orders and their interaction with inventory, including the movement and consumption of raw materials during production. I tested production scenarios to verify that:",
+            items: [
+              "The correct components were linked to each product.",
+              "Required materials were available for production.",
+              "Manufacturing Orders generated the expected component requirements.",
+              "Inventory movements reflected production activity.",
+              "Multi-level production followed the correct sequence of manufacturing orders."
+            ]
+          },
+          {
+            heading: "Customization Testing",
+            body: `Some requirements could not be addressed through standard Odoo configuration and involved customized functionality.
+
+I tested these customizations against the expected manufacturing workflows, using different production scenarios to identify whether the customized behaviour matched the client's requirements.
+
+Where issues were identified during testing, I documented and investigated the behaviour, worked through the expected versus actual outcome, and supported the refinement and retesting of the solution.
+
+This gave me experience working at the point where standard Odoo functionality, business requirements, and custom development meet.`
+          },
+          {
+            heading: "Planning & Production Flow",
+            body: `I also worked through production planning requirements and how manufacturing activities should be organized within Odoo.
+
+I tested the workflows from the initial production requirement through material availability, manufacturing, and inventory updates to ensure the complete process worked as intended.`
+          },
+          {
+            heading: "User Support & Training",
+            body: `After configuration and testing, I supported users in understanding how the manufacturing workflow should be used in practice.
+
+This included guiding users through the production process, explaining how BoMs and Manufacturing Orders connect, and helping troubleshoot issues encountered during testing and use.`
+          },
+          {
+            heading: "Outcome",
+            body: `The implementations established structured manufacturing workflows connecting product structures, production orders, material consumption, inventory movements, and production planning.
+
+The customization testing also helped validate that additional functionality behaved according to the client's specific production requirements before being relied upon in the operational workflow.`
+          }
+        ],
+        role: "Odoo Functional Consultant",
+        areas: ["Manufacturing", "Multi-level BoMs", "Manufacturing Orders", "Inventory", "Customization Testing", "Troubleshooting", "Production Planning", "User Training"]
+      }
+    },
     {
       title: "Simba Smart Invoice",
       description: "A smart automated invoice system with B2B linking that improves business analytics capabilities and reduces human errors. Implements automatic email reminders to improve payment rate and maintain business relationships",
@@ -445,7 +590,10 @@ function App() {
                     className="w-full flex-shrink-0 px-4"
                   >
                     <div className="max-w-2xl mx-auto">
-                      <ProjectCard {...project} />
+                      <ProjectCard 
+                        {...project} 
+                        onViewCaseStudy={project.caseStudy ? () => setActiveCaseStudy(project.caseStudy) : undefined}
+                      />
                     </div>
                   </div>
                 ))}
@@ -641,6 +789,11 @@ function App() {
           </motion.div>
         </div>
       </section>
+      {/* Case Study Modal */}
+      <CaseStudyModal
+        caseStudy={activeCaseStudy}
+        onClose={() => setActiveCaseStudy(null)}
+      />
     </div>
   );
 }
