@@ -227,12 +227,13 @@ function App() {
               </h3>
               <div className="grid grid-cols-1 gap-4">
                 {[
-                  { name: "React/Next.js", level: 50 },
-                  { name: "TypeScript", level: 50 },
-                  { name: "Node.js", level: 70 },
+                  { name: "Odoo ERP", level: 85 },
                   { name: "Python", level: 80 },
+                  { name: "React/Next.js", level: 65 },
+                  { name: "TypeScript", level: 60 },
+                  { name: "Node.js", level: 70 },
                   { name: "Java", level: 75 },
-                  { name: "AWS cloud", level: 50 },
+                  { name: "AWS cloud", level: 65 },
                   { name: "Vercel", level: 70 }
                 ].map((skill, index) => (
                   <div key={index} className="space-y-2">
@@ -308,7 +309,7 @@ function App() {
               </div>
             </motion.div>
             
-            {/* Certifications */}
+            {/* Experience */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -316,66 +317,72 @@ function App() {
               className="bg-black/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-6"
             >
               <h3 className="text-xl font-bold mb-6 flex items-center gap-2 text-white">
-                <FileText className="w-5 h-5 text-purple-400" />
+                <Briefcase className="w-5 h-5 text-purple-400" />
                 Experience
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-6">
                 {[
-
                   {
-                    name: "AWS Cloud Hosting & Optimization",
-                    issuer: "AWS re/Start",
-                    experience: "Deployed and hosted web application on Amazon EC2 with auto-scaling configuration",
-                    experiences: "Implemented static website hosting on Amazon S3, achieving cost reduction through optimized storage solutions",
-                    experienced: "Configured IAM roles and policies to enforce least-privilege access control and secure resource management",
-                    experience1: "Set up AWS Lambda functions for serverless computing and automated backend processes",
-                    experience2: "Utilized Amazon RDS for managed relational database deployment with automated backups and multi-AZ configurations",
-                    experience3: "Implemented CloudWatch for monitoring, logging, and setting up alerts for system performance metrics",
-                    year: "September - December 2025"
+                    title: "Odoo Functional Consultant",
+                    company: "Trinate Global Limited (TGL)",
+                    year: "June 2026 – Present",
+                    points: [
+                      "Support Odoo ERP implementations across different business processes and industries.",
+                      "Work with clients to understand business requirements and translate them into practical Odoo solutions.",
+                      "Configure and customize Odoo workflows based on client requirements.",
+                      "Provide functional support and troubleshoot issues across Odoo modules.",
+                      "Test and validate business workflows to ensure systems meet client requirements.",
+                      "Assist with client training, documentation, and implementation activities.",
+                      "Work across areas including Sales, Purchase, Inventory, Accounting, POS, HR, and Manufacturing.",
+                      "Gain hands-on experience working with real-world business processes and end-to-end ERP implementations."
+                    ]
                   },
-                  
                   {
-                    name: "Attachee",
-                    issuer: "Kenya Agricultural and Livestock Research Organization",
-                    experience: "Performed ICT help desk operations",
-                    experiences: "Developed front-end company website",
-                    experienced: "Cleaned and organized company data",
-                    year: "May - August 2025"
+                    title: "AWS Cloud Hosting & Optimization",
+                    company: "AWS re/Start",
+                    year: "September – December 2025",
+                    points: [
+                      "Deployed and hosted web application on Amazon EC2 with auto-scaling configuration",
+                      "Implemented static website hosting on Amazon S3, achieving cost reduction through optimized storage solutions",
+                      "Configured IAM roles and policies to enforce least-privilege access control and secure resource management",
+                      "Set up AWS Lambda functions for serverless computing and automated backend processes",
+                      "Utilized Amazon RDS for managed relational database deployment with automated backups and multi-AZ configurations",
+                      "Implemented CloudWatch for monitoring, logging, and setting up alerts for system performance metrics"
+                    ]
                   },
-
-                  
-                  // {
-                  //   name: "AI Career Essentials Certificate",
-                  //   issuer: "ALX",
-                  //   year: "2024"
-                  // },
-                  // {
-                  //   name: "ALX Certified data analyst",
-                  //   issuer: "ALX Africa",
-                  //   year: "2023"
-                  // },
-                  // {
-                  //   name: "MongoDB Certified Developer",
-                  //   issuer: "MongoDB University",
-                  //   year: "2022"
-                  // }
-                ].map((cert, index) => (
+                  {
+                    title: "ICT Attachee",
+                    company: "Kenya Agricultural and Livestock Research Organization",
+                    year: "May – August 2025",
+                    points: [
+                      "Performed ICT help desk operations",
+                      "Developed front-end company website",
+                      "Cleaned and organized company data"
+                    ]
+                  }
+                ].map((item, index) => (
                   <motion.div
                     key={index}
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: index * 0.1 }}
-                    className="border border-gray-800 rounded-lg p-4 hover:border-purple-500/50 transition-colors"
+                    className="border border-gray-800 rounded-xl p-5 hover:border-purple-500/50 transition-colors bg-black/40"
                   >
-                    <h4 className="font-semibold text-white">{cert.name}</h4>
-                    <p className="text-sm text-gray-400">{cert.issuer}</p>
-                    <p className="text-sm text-gray-400">{cert.experience}</p>
-                    <p className="text-sm text-gray-400">{cert.experiences}</p>
-                    <p className="text-sm text-gray-400">{cert.experienced}</p>
-                    <p className="text-sm text-gray-400">{cert.experience1}</p>
-                    <p className="text-sm text-gray-400">{cert.experience2}</p>
-                    <p className="text-sm text-gray-400">{cert.experience3}</p>
-                    <p className="text-xs text-purple-400 font-medium">{cert.year}</p>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                      <h4 className="font-bold text-white text-base">{item.title}</h4>
+                      <span className="text-xs text-purple-400 font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/20 w-fit">
+                        {item.year}
+                      </span>
+                    </div>
+                    <p className="text-sm text-purple-300 font-medium mb-3">{item.company}</p>
+                    <ul className="space-y-1.5 text-sm text-gray-300">
+                      {item.points.map((point, pIdx) => (
+                        <li key={pIdx} className="text-xs text-gray-300 flex items-start gap-2">
+                          <span className="text-purple-400 font-bold mt-0.5">•</span>
+                          <span className="leading-relaxed">{point}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </motion.div>
                 ))}
               </div>
