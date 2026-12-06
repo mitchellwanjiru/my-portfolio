@@ -24,7 +24,7 @@ export const NavBar = ({ items, className }: NavBarProps) => {
       setIsVisible(scrollY < 3000);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 

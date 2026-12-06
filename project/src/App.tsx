@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  User, 
-  Code, 
-  Briefcase, 
-  BookOpen, 
-  Mail, 
-  Instagram, 
-  ChevronLeft, 
-  ChevronRight, 
+import {
+  User,
+  Code,
+  Briefcase,
+  BookOpen,
+  Mail,
+  Instagram,
+  ChevronLeft,
+  ChevronRight,
   FileText,
   Linkedin
 } from 'lucide-react';
@@ -22,7 +22,7 @@ import { cn } from './lib/utils';
 function App() {
   const [currentProject, setCurrentProject] = useState(0);
   const [activeCaseStudy, setActiveCaseStudy] = useState<CaseStudyData | null>(null);
-  
+
   const navItems = [
     { name: 'Home', url: '#home', icon: User },
     { name: 'Skills', url: '#skills', icon: Code },
@@ -196,7 +196,7 @@ The customization testing also helped validate that additional functionality beh
       title: "Study Buddy",
       description: "AI-powered study tool designed to help users enhance their learning experience. It allows users to upload documents, ask questions, generate quizzes, and create flashcards using AI. The app also enables users to select previously uploaded notes from a dropdown list and marks notes as read for easy tracking.",
       image: "https://res.cloudinary.com/dgs7wqzhg/image/upload/v1750332421/Screenshot_2025-06-19_142535_n3utwt.png",
-      tags: ["Python", "Streamlit", "Cohere API", "HTML","CSS"],
+      tags: ["Python", "Streamlit", "Cohere API", "HTML", "CSS"],
       liveUrl: "https://learningassistant1.streamlit.app/",
       githubUrl: "https://github.com/mitchellwanjiru/school_project"
     },
@@ -224,7 +224,7 @@ The customization testing also helped validate that additional functionality beh
       liveUrl: "https://mitchellwanjiru.github.io/docs/",
       githubUrl: "https://github.com/mitchellwanjiru/docs"
     },
-    
+
   ];
 
   const nextProject = () => {
@@ -258,27 +258,30 @@ The customization testing also helped validate that additional functionality beh
               speed={0.7}
             />
           </div>
-          
+
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              delay: 0.3,
-              duration: 0.8,
-              ease: "easeInOut",
+              duration: 0.45,
+              ease: "easeOut",
             }}
-            className="relative z-10 flex flex-col gap-6 items-center justify-center px-4 text-center"
+            className="relative z-10 flex flex-col gap-5 items-center justify-center w-full max-w-5xl mx-auto px-4 text-center"
           >
             <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.5, duration: 0.5 }}
-              className="relative mb-8 mt-20"
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+              className="relative mb-4 mt-16"
             >
               <div className="w-28 h-28 rounded-full overflow-hidden border-4 border-purple-500/30 shadow-2xl">
                 <img
                   src="https://res.cloudinary.com/dgs7wqzhg/image/upload/v1750335691/profile_zshjob.jpg"
                   alt="Profile"
+                  width={112}
+                  height={112}
+                  decoding="async"
+                  fetchPriority="high"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -287,7 +290,7 @@ The customization testing also helped validate that additional functionality beh
               </div>
             </motion.div>
 
-            <div className="space-y-4">
+            <div className="w-full space-y-4">
               {/* <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -298,20 +301,20 @@ The customization testing also helped validate that additional functionality beh
                 <span className="text-sm text-purple-300 font-medium">@developer.portfolio</span>
               </motion.div> */}
 
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white text-center">
-                <span className="gradient-text">
-                  Mitchell Wanjiru <br></br>
+              <h1 className="font-bold text-white text-center tracking-tight leading-tight">
+                <span className="block gradient-text text-4xl sm:text-5xl md:text-6xl lg:text-7xl pb-1">
+                  Mitchell Wanjiru
                 </span>
-                <span className="gradient-text">
-                  Software Developer
+                <span className="block gradient-text text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl pb-1 mt-1">
+                  Cloud &amp; Platform Operations Engineer
                 </span>
               </h1>
-              
-              <p className="font-light text-lg md:text-xl text-gray-300 py-4 max-w-2xl">
-                Crafting digital experiences that blend creativity with cutting-edge technology. 
+
+              <p className="font-light text-base sm:text-lg md:text-xl text-gray-300 py-2 max-w-2xl mx-auto">
+                Crafting digital experiences that blend creativity with cutting-edge technology.
                 Specializing in full-stack development, cloud and innovative web solutions.
               </p>
-              
+
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <motion.button
                   whileHover={{ scale: 1.05 }}
@@ -372,13 +375,15 @@ The customization testing also helped validate that additional functionality beh
               </h3>
               <div className="grid grid-cols-1 gap-4">
                 {[
+                  { name: "VMWare", level: 35 },
+                  { name: "Openstack", level: 25 },
+                  { name: "AWS cloud", level: 65 },
                   { name: "Odoo ERP", level: 85 },
                   { name: "Python", level: 80 },
                   { name: "React/Next.js", level: 65 },
                   { name: "TypeScript", level: 60 },
                   { name: "Node.js", level: 70 },
                   { name: "Java", level: 75 },
-                  { name: "AWS cloud", level: 65 },
                   { name: "Vercel", level: 70 }
                 ].map((skill, index) => (
                   <div key={index} className="space-y-2">
@@ -416,13 +421,13 @@ The customization testing also helped validate that additional functionality beh
                     issuer: "AWS re/Start x Ajira Program",
                     year: "2025"
                   },
-                  
+
                   {
                     name: "Angaza Elimu Internet of Things Certification",
                     issuer: "Angaza Elimu x ALX",
                     year: "2024"
                   },
-                  
+
                   {
                     name: "AI Career Essentials Certificate",
                     issuer: "ALX",
@@ -453,7 +458,7 @@ The customization testing also helped validate that additional functionality beh
                 ))}
               </div>
             </motion.div>
-            
+
             {/* Experience */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -468,9 +473,19 @@ The customization testing also helped validate that additional functionality beh
               <div className="space-y-6">
                 {[
                   {
+                    title: "Cloud & Platform Operations Engineering Intern",
+                    company: "Safaricom PLC",
+                    year: "Nov 2026 – Present",
+                    points: [
+                      "Support cloud infrastructure and platform operations to maintain system reliability and availability.",
+                      "Assist with monitoring, troubleshooting, and resolving infrastructure and platform issues.",
+                      "Collaborate with engineering teams on deployments, automation, and day-to-day operations."
+                    ]
+                  },
+                  {
                     title: "Odoo Functional Consultant",
                     company: "Trinate Global Limited (TGL)",
-                    year: "June 2026 – Present",
+                    year: "June 2026 – Oct 2026",
                     points: [
                       "Support Odoo ERP implementations across different business processes and industries.",
                       "Work with clients to understand business requirements and translate them into practical Odoo solutions.",
@@ -563,7 +578,7 @@ The customization testing also helped validate that additional functionality beh
             >
               <ChevronLeft className="w-6 h-6 text-white" />
             </button>
-            
+
             <button
               onClick={nextProject}
               className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-black/80 backdrop-blur-sm border border-gray-800 rounded-full flex items-center justify-center hover:bg-black hover:border-purple-500/50 transition-all duration-300 shadow-lg"
@@ -590,8 +605,8 @@ The customization testing also helped validate that additional functionality beh
                     className="w-full flex-shrink-0 px-4"
                   >
                     <div className="max-w-2xl mx-auto">
-                      <ProjectCard 
-                        {...project} 
+                      <ProjectCard
+                        {...project}
                         onViewCaseStudy={project.caseStudy ? () => setActiveCaseStudy(project.caseStudy) : undefined}
                       />
                     </div>
@@ -636,11 +651,11 @@ The customization testing also helped validate that additional functionality beh
               About <span className="gradient-text">Me</span>
             </h2>
             <p className="text-lg text-gray-300 mb-8 leading-relaxed">
-              I'm a passionate full-stack developer with over 2 years of experience creating 
-              digital solutions that make a difference. I specialize in modern web technologies 
+              I'm a passionate full-stack developer with over 2 years of experience creating
+              digital solutions that make a difference. I specialize in modern web technologies
               and love bringing creative ideas to life through clean, efficient code.
             </p>
-            
+
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-12">
               {[
                 { label: "Projects", value: "7+" },
@@ -690,7 +705,7 @@ The customization testing also helped validate that additional functionality beh
                 school: "KCA University",
                 period: "2022 - 2026",
                 description: "Specialized in Full Stack web development and cloud computing.",
-                achievements: ["Web dev","OOP", "Operating systems", "DBMS","Info systems"]
+                achievements: ["Web dev", "OOP", "Operating systems", "DBMS", "Info systems"]
               },
               {
                 degree: " Internet of Things",
@@ -738,7 +753,7 @@ The customization testing also helped validate that additional functionality beh
                     </div>
                   </div>
                 </div>
-                
+
                 {/* Timeline connector */}
                 {index < 2 && (
                   <div className="absolute left-1/2 -translate-x-1/2 -bottom-4 w-px h-8 bg-gradient-to-b from-purple-500/50 to-transparent"></div>
@@ -763,14 +778,14 @@ The customization testing also helped validate that additional functionality beh
             <p className="text-lg text-gray-300 mb-8">
               Ready to bring your ideas to life? Let's discuss your next project and create something amazing together.
             </p>
-            
+
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.a
                 href="https://mail.google.com/mail/?view=cm&fs=1&to=mitchellwanjiru95@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}        
+                whileTap={{ scale: 0.95 }}
                 className="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full px-8 py-3 font-medium hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2"
               >
                 <Mail size={16} /> Send Email

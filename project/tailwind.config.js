@@ -46,11 +46,11 @@ export default {
       },
       keyframes: {
         aurora: {
-          from: {
-            backgroundPosition: '50% 50%, 50% 50%',
+          '0%, 100%': {
+            transform: 'translate3d(0%, 0%, 0) scale(1)',
           },
-          to: {
-            backgroundPosition: '350% 50%, 350% 50%',
+          '50%': {
+            transform: 'translate3d(-12%, -3%, 0) scale(1.04)',
           },
         },
         sparkle: {
@@ -77,7 +77,7 @@ export default {
         },
       },
       animation: {
-        aurora: 'aurora 60s linear infinite',
+        aurora: 'aurora 24s ease-in-out infinite',
         sparkle: 'sparkle 20s linear infinite',
         'slide-up': 'slide-up 0.5s ease-out',
         float: 'float 6s ease-in-out infinite',
