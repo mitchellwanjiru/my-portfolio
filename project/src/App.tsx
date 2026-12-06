@@ -34,6 +34,13 @@ function App() {
 
   const projects = [
     {
+      title: "Smart Budget | Personal Finance & M-Pesa Tracker",
+      description: "A 100% offline, privacy-first personal finance and M-Pesa tracker built with React, TypeScript, Tailwind CSS, and IndexedDB. Features smart M-Pesa/bank SMS parsing, tariff cost audits, interactive cash-flow charts, category budgets, savings goals, and 50/30/20 financial health insights.",
+      image: "/smart_budget.png",
+      tags: ["React", "TypeScript", "Tailwind CSS", "IndexedDB", "PWA"],
+      liveUrl: "https://my-budget-app-sandy.vercel.app"
+    },
+    {
       title: "Inventory Costing & Valuation",
       description: "Investigated discrepancies between product costs and inventory valuation reports, tracing the issue to the configured costing method and proposing a controlled AVCO test in a staging environment.",
       image: "/inventory_costing.png",
